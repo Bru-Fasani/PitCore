@@ -6,7 +6,7 @@ namespace PitCore.Domain.entities
     public class Vehicle
     {
         [Key]
-        public Guid Id { get; private set; }
+        public Guid Id { get; set; }
 
         private readonly List<VehicleSpecification> _specifications = [];
 

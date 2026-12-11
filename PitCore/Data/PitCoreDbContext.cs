@@ -11,6 +11,6 @@ namespace PitCore.Data
         public DbSet<Costumer> Costumers { get; set; } = null!;
         public DbSet<Vehicle> Vehicles { get; set; } = null!;
         public DbSet<VehicleSpecification> VehicleSpecifications { get; set; } = null!;
-    {
+    
     }
 }

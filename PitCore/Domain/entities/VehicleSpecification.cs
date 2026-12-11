@@ -4,26 +4,22 @@ namespace PitCore.Domain.entities
 {
     public class VehicleSpecification
     {
-        public Guid Id { get; private set; }
+        public Guid Id { get; set; }
 
-        public Guid VehicleId { get; private set; }
+        public Guid VehicleId { get; set; }
 
-        public string Name { get; private set; } = string.Empty;
+        public string Name { get;  set; } = string.Empty;
 
-        public string? Description { get; private set; }
+        public string? Description { get; set; }
 
-        public VehicleConfigurationType ConfigurationType
-        {
-            get;
-            private set;
-        }
+        public VehicleConfigurationType ConfigurationType { get; set;}
 
-        public bool IsCurrent { get; private set; }
+        public bool IsCurrent { get; set; }
 
-        public DateTime RecordedAt { get; private set; }
+        public DateTime RecordedAt { get; set; }
 
         // Navegação do EF Core
-        public Vehicle Vehicle { get; private set; } = null!;
+        public Vehicle Vehicle { get; set; } = null!;
 
         private VehicleSpecification()
         {

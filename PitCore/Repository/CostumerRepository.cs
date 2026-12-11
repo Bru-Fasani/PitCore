@@ -12,7 +12,16 @@ namespace PitCore.Repository
             _context = context;
         }
 
-        public 
+        public async Task<Costumer> GetCostumerByID (Guid id)
+        {
+            var costumer = await _context.Costumers.FindAsync(id);
+
+            if (costumer == null)
+                throw new ArgumentException("Costumer not found", nameof(id));
+
+            return costumer;
+        }
+ 
 
         public async Task<Costumer> CreateCostumerAsync (Costumer costumer)
         {
@@ -22,5 +31,32 @@ namespace PitCore.Repository
             await _context.SaveChangesAsync();
             return costumer;
         }
+
+        public async Task<Costumer> UpdateCostumer (Costumer costumer)
+        {
+            var existingCostumer = await _context.Costumers.FindAsync(costumer.Id);
+
+            if(existingCostumer == null)
+                throw new ArgumentException("Costumer not found", nameof(costumer));
+
+            _context.Entry(existingCostumer).CurrentValues.SetValues(costumer);
+            await _context.SaveChangesAsync();
+            return existingCostumer;
+        }
+
+        public async Task<Costumer> DeleteCostumer (Costumer costumer)
+        {
+            var existingCostumer = await _context.Costumers.FindAsync(costumer.Id);
+
+            if (existingCostumer == null)
+                throw new ArgumentException("Costumer not found", nameof(costumer));
+
+            _context.Costumers.Remove(existingCostumer);
+            await _context.SaveChangesAsync();
+            return existingCostumer;
+        }
+
+
+
     }
 }
