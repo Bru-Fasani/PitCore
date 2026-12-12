@@ -1,4 +1,6 @@
-﻿using PitCore.Domain.enums;
+﻿using Microsoft.EntityFrameworkCore;
+using PitCore.Domain.enums;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace PitCore.Domain.entities
 {
@@ -6,11 +8,10 @@ namespace PitCore.Domain.entities
     {
         public Guid Id { get; set; }
 
+        [ForeignKey("Vehicle")]
         public Guid VehicleId { get; set; }
 
         public string Name { get;  set; } = string.Empty;
-
-        public string? Description { get; set; }
 
         public VehicleConfigurationType ConfigurationType { get; set;}
 
@@ -29,7 +30,6 @@ namespace PitCore.Domain.entities
         internal VehicleSpecification(
             Guid vehicleId,
             string name,
-            string? description,
             VehicleConfigurationType configurationType,
             bool isCurrent)
         {
@@ -50,7 +50,6 @@ namespace PitCore.Domain.entities
             Id = Guid.NewGuid();
             VehicleId = vehicleId;
             Name = name.Trim();
-            Description = NormalizeDescription(description);
             ConfigurationType = configurationType;
             IsCurrent = isCurrent;
             RecordedAt = DateTime.UtcNow;
@@ -59,13 +58,6 @@ namespace PitCore.Domain.entities
         internal void SetAsCurrent(bool isCurrent)
         {
             IsCurrent = isCurrent;
-        }
-
-        private static string? NormalizeDescription(string? description)
-        {
-            return string.IsNullOrWhiteSpace(description)
-                ? null
-                : description.Trim();
         }
     }
 }
