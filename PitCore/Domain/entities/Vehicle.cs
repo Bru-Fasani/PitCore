@@ -14,6 +14,9 @@ namespace PitCore.Domain.entities
         public string Brand { get; set; } = string.Empty;
 
         [Required]
+        public string Name { get; set; } = string.Empty;
+
+        [Required]
         public string Model { get; set; } = string.Empty;
 
         [Required]
@@ -88,7 +91,6 @@ namespace PitCore.Domain.entities
             var specification = new VehicleSpecification(
                 Id,
                 name,
-                description,
                 VehicleConfigurationType.Original,
                 isCurrent: _specifications.Count == 0);
 
@@ -112,7 +114,6 @@ namespace PitCore.Domain.entities
             var specification = new VehicleSpecification(
                 Id,
                 name,
-                description,
                 VehicleConfigurationType.Custom,
                 isCurrent: false);
 

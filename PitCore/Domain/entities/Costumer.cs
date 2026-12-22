@@ -14,7 +14,7 @@ namespace PitCore.Domain.entities
         public string Email { get; set; } = string.Empty;
 
         [Required]
-        public int Fone { get; set; }
+        public int Phone { get; set; }
 
         public List<Vehicle> Vehicles { get; set; } = [];
 
