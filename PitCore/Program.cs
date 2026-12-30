@@ -6,13 +6,13 @@ using PitCore.Services;
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
-builder.Services.AddScoped<ICostumerRepository, CostumerRepository>();
+builder.Services.AddScoped<ICustomerRepository, CustomerRepository>();
 builder.Services.AddScoped<IVehicleRepository, VehicleRepository>();
 builder.Services.AddScoped<IVehicleSpecification, VehicleSpecificationRepository>();
 
-builder.Services.AddScoped<ICostumerServices, CostumerServices>();
-builder.Services.AddScoped<IVehicleServices, VehicleServices>();
-builder.Services.AddScoped<IVehicleSpecificationSevices, VehicleSpecificationServices>();
+//builder.Services.AddScoped<ICustomerServices, CustomerServices>();
+//builder.Services.AddScoped<IVehicleServices, VehicleServices>();
+//builder.Services.AddScoped<IVehicleSpecificationServices, VehicleSpecificationServices>();
 
 builder.Services.AddDbContext<PitCoreDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));

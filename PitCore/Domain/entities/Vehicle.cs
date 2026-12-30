@@ -31,8 +31,8 @@ namespace PitCore.Domain.entities
         [Required]
         public int Engine { get; set; }
 
-        public Guid CostumerId { get; private set; }
-        public Costumer Costumer { get; set; } = null!;
+        public Guid CustomerId { get; set; }
+        public Customer Customer { get; set; } = null!;
         public VehicleConfigurationType ConfigurationType { get; set; }
 
         public IReadOnlyCollection<VehicleSpecification> Specifications 
@@ -47,10 +47,10 @@ namespace PitCore.Domain.entities
             string plate,
             int year,
             int engine,
-            Guid costumer)
+            Guid customer)
         {
-            if(costumer == Guid.Empty)
-                throw new ArgumentException("Costumer Cannot be empty", nameof(costumer));
+            if(customer == Guid.Empty)
+                throw new ArgumentException("Customer Cannot be empty", nameof(customer));
 
             if(string.IsNullOrWhiteSpace(brand))
                 throw new ArgumentException("Brand cannot be empty" , nameof(brand));
@@ -73,7 +73,7 @@ namespace PitCore.Domain.entities
             Plate = plate;
             Year = year;
             Engine = engine;
-            CostumerId = costumer;
+            CustomerId = customer;
         }
 
         public VehicleSpecification AddOriginalSpecification(

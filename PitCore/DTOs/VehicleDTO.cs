@@ -43,7 +43,7 @@ namespace PitCore.DTOs
             public int Year { get; set; }
             public int Engine { get; set; }
             public string? Description { get; set; }
-            public Guid CostumerId { get; private set; }
+            public Guid CustumerId { get; private set; }
             public int VehicleSpecificationId { get; set; }
             public VehicleConfigurationType ConfigurationType { get; set; } 
         }
